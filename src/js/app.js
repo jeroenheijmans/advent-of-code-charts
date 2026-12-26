@@ -310,7 +310,7 @@
                     s.nrOfStarsAfterThisOne = idx + 1;
 
                     let startOfDay = moment.utc([year, 11, s.dayNr, 5, 0, 0]); // AoC starts at 05:00 UTC
-                    s.timeTaken = s.getStarMoment.diff(startOfDay, "minutes");
+                    s.timeTaken = s.getStarMoment.diff(startOfDay, "minutes", true); // Not truncated: log scales can't show 0
                     s.timeTakenSeconds = s.getStarMoment.diff(startOfDay, "seconds");
                 });
 
@@ -1583,7 +1583,7 @@
                             label: (item) => {
                                 const day = Math.floor(Number(item.parsed?.x || 0) + 0.5);
                                 const star = Number(item.parsed?.x || 0) < day ? 1 : 2;
-                                const mins = item.parsed?.y;
+                                const mins = Math.round(Number(item.parsed?.y || 0) * 10) / 10;
                                 
                                 return `Day ${day} star ${star} took ${mins} minutes to complete`;
                             },
